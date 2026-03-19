@@ -1,0 +1,56 @@
+{
+  "name": "frost-reveal",
+  "version": "0.1.0",
+  "description": "Interactive frost/condensation overlay effect with eraser interaction. Canvas 2D + WebGL dual renderer.",
+  "license": "MIT",
+  "author": "kaminidoramawo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kaminidoramawo/oss-frost-reveal.git"
+  },
+  "keywords": ["frost", "condensation", "reveal", "canvas", "webgl", "react", "interactive", "animation"],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./react": {
+      "import": { "types": "./dist/react/index.d.ts", "default": "./dist/react/index.js" },
+      "require": { "types": "./dist/react/index.d.cts", "default": "./dist/react/index.cjs" }
+    },
+    "./vanilla": {
+      "import": { "types": "./dist/vanilla/index.d.ts", "default": "./dist/vanilla/index.js" },
+      "require": { "types": "./dist/vanilla/index.d.cts", "default": "./dist/vanilla/index.cjs" }
+    }
+  },
+  "files": ["dist", "README.md", "README.ja.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "biome check src/",
+    "format": "biome format --write src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "dependencies": {
+    "twgl.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0"
+  }
+}
